@@ -1,155 +1,646 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AutoPro DZ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>AutoPro DZ - Le réseau automobile algérien</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #111;
-  color: white;
-  font-family: Arial, sans-serif;
+:root{
+--orange:#ff7900;--bg:#101010;--card:#1c1c1c;
+--line:#353535;--muted:#aaa;--green:#35bd79;
 }
-header {
-  background: #1b1b1b;
-  padding: 22px;
-  text-align: center;
-  border-bottom: 3px solid #ff7900;
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--bg);color:#fff;
+font-family:Arial,sans-serif;padding-bottom:85px;
 }
-.logo {
-  font-size: 30px;
-  font-weight: bold;
-  color: #ff7900;
+header{
+position:sticky;top:0;z-index:20;
+background:#151515;border-bottom:2px solid var(--orange);
+padding:14px 16px;display:flex;align-items:center;
+justify-content:space-between;gap:12px;
 }
-.logo span { color: white; }
-header p { color: #bbb; }
-main {
-  padding: 20px;
-  max-width: 650px;
-  margin: auto;
+.logo{font-size:23px;font-weight:900;color:var(--orange)}
+.logo span{color:white}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+input,select,textarea{
+width:100%;padding:13px;margin:6px 0;
+background:#292929;color:white;border:1px solid var(--line);
+border-radius:10px;outline:none;font-size:15px;
 }
-h2 { color: #ff7900; }
-select, input {
-  padding: 13px;
-  border-radius: 8px;
-  border: 1px solid #444;
-  background: #252525;
-  color: white;
-  width: 100%;
-  margin-top: 12px;
+button:focus,input:focus,select:focus,textarea:focus{
+outline:1px solid var(--orange);
 }
-.categories {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+main{max-width:850px;margin:auto;padding:15px}
+.hero{
+padding:26px 20px;border-radius:19px;margin-top:10px;
+background:linear-gradient(135deg,#382315,#191919 75%);
+border:1px solid #65401f;position:relative;overflow:hidden;
 }
-.category {
-  background: #222;
-  border: 1px solid #444;
-  border-radius: 12px;
-  padding: 20px 10px;
-  text-align: center;
-  font-size: 16px;
+.hero:after{
+content:"🚘";position:absolute;right:12px;bottom:12px;
+font-size:78px;opacity:.14;
 }
-.category b {
-  display: block;
-  font-size: 30px;
-  margin-bottom: 10px;
+.eyebrow{color:var(--orange);font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:30px;line-height:1.25;margin:14px 0}
+.hero p{color:#ddd;line-height:1.6;max-width:520px}
+.primary{
+background:var(--orange);color:#111;
+font-weight:bold;border-radius:10px;padding:13px 17px;
 }
-button {
-  background: #ff7900;
-  color: #111;
-  border: 0;
-  padding: 13px;
-  border-radius: 8px;
-  font-weight: bold;
-  width: 100%;
-  margin-top: 12px;
+.danger{background:#d94736;color:white}
+h2{font-size:21px;margin-top:27px}
+.orange{color:var(--orange)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}
+.stat{
+background:var(--card);border:1px solid var(--line);
+border-radius:12px;padding:13px 5px;text-align:center;
 }
-.card {
-  background: #222;
-  padding: 18px;
-  border-radius: 12px;
-  margin-top: 15px;
+.stat b{display:block;color:var(--orange);font-size:19px}
+.stat small{color:var(--muted);font-size:11px}
+.searchbox{
+background:#1b1b1b;border:1px solid #383838;
+border-radius:14px;padding:11px;
 }
-footer {
-  text-align: center;
-  color: #aaa;
-  padding: 25px;
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.category{
+background:var(--card);border:1px solid var(--line);
+border-radius:13px;padding:17px 7px;text-align:center;
+cursor:pointer;transition:.2s;
+}
+.category b{display:block;font-size:29px;margin-bottom:8px}
+.category span{font-size:13px;font-weight:bold}
+.category.active{border:2px solid var(--orange);background:#302216}
+.page{display:none;animation:fade .2s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.pro-card{
+background:linear-gradient(145deg,#232323,#191919);
+border:1px solid #393939;border-radius:15px;
+padding:15px;margin-top:12px;
+}
+.pro-top{display:flex;align-items:flex-start;gap:11px}
+.pro-icon{
+width:48px;height:48px;border-radius:12px;
+background:#382619;display:grid;place-items:center;
+font-size:25px;flex-shrink:0;
+}
+.pro-info{flex:1;min-width:0}
+.pro-info h3{font-size:16px;margin:3px 0 7px;overflow-wrap:anywhere}
+.tag{
+display:inline-block;background:#392719;color:#ffb16c;
+border-radius:20px;padding:5px 9px;font-size:11px;
+}
+.verified{color:var(--green);font-size:11px;margin-top:7px}
+.rating{color:#ffb323;font-size:15px;letter-spacing:1px}
+.rating-line{display:flex;align-items:center;gap:7px;margin-top:8px;flex-wrap:wrap}
+.rating-line strong{font-size:14px}
+.rating-line small{color:var(--muted);font-size:12px}
+.pro-card p{color:#bbb;font-size:13px;line-height:1.5}
+.actions{display:flex;gap:8px;margin-top:13px}
+.actions a,.actions button{
+flex:1;text-align:center;text-decoration:none;
+padding:11px 5px;border-radius:9px;
+background:var(--orange);color:#111;font-weight:bold;
+font-size:13px;
+}
+.actions .secondary{background:#333;color:white}
+.actions .review-btn{background:#49301d;color:#ffbd80}
+.favorite{
+margin-left:auto;background:transparent;color:var(--orange);
+font-size:23px;padding:3px;
+}
+.review-panel{
+margin-top:14px;padding-top:12px;border-top:1px solid #444;
+}
+.review-panel h4{margin:7px 0}
+.star-picker{display:flex;gap:7px;margin:9px 0}
+.star-picker button{
+background:transparent;color:#666;font-size:27px;padding:2px;
+}
+.star-picker button.selected{color:#ffb323}
+.review-item{
+border-top:1px solid #393939;padding:10px 0;
+}
+.review-item strong{font-size:13px}
+.review-item p{margin:6px 0}
+.review-item small{color:#999}
+.panel{
+background:var(--card);border:1px solid #393939;
+border-radius:15px;padding:17px;margin-top:13px;
+}
+.full{width:100%;margin-top:10px}
+.muted{color:var(--muted);font-size:12px;line-height:1.6}
+.notice{
+background:#302719;border:1px solid #6d4a20;
+color:#ffcf9f;border-radius:11px;padding:13px;
+margin-top:17px;font-size:12px;line-height:1.6;
+}
+.empty{
+padding:22px;text-align:center;background:#202020;
+border:1px dashed #555;border-radius:12px;color:#bbb;
+}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+nav{
+position:fixed;bottom:0;left:0;width:100%;z-index:30;
+display:flex;justify-content:space-around;
+background:#181818;border-top:1px solid #444;padding:9px 3px;
+}
+nav button{background:transparent;color:#aaa;padding:8px 10px;font-size:12px}
+nav button.active{color:var(--orange)}
+footer{text-align:center;color:#777;font-size:12px;padding:24px}
+@media(min-width:600px){
+.categories{grid-template-columns:repeat(3,1fr)}
+.hero h1{font-size:38px}
 }
 </style>
 </head>
+
 <body>
 <header>
-  <div class="logo">AutoPro <span>DZ</span></div>
-  <p>Votre automobile, notre priorité</p>
+  <div class="logo">AUTOPRO <span>DZ</span></div>
+  <select id="language" aria-label="Language" onchange="changeLanguage()" style="width:100px">
+    <option value="fr">FR</option>
+    <option value="ar">عربي</option>
+    <option value="en">EN</option>
+  </select>
 </header>
 
 <main>
-  <select id="lang" onchange="changeLang()">
-    <option value="fr">Français</option>
-    <option value="ar">العربية</option>
-    <option value="en">English</option>
-  </select>
-
-  <h2 id="welcome">Bienvenue sur AutoPro DZ</h2>
-  <p id="description">Trouvez facilement les professionnels automobiles en Algérie.</p>
-
-  <input id="search" placeholder="Rechercher un professionnel...">
-
-  <h2 id="services">Nos services</h2>
-
-  <div class="categories">
-    <div class="category"><b>🔧</b>Mécaniciens</div>
-    <div class="category"><b>⚡</b>Électriciens</div>
-    <div class="category"><b>⚙️</b>Pièces détachées</div>
-    <div class="category"><b>🚗</b>Diagnostic auto</div>
+<!-- ACCUEIL -->
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="eyebrow">AUTOPRO DZ</div>
+    <h1 data-t="headline">L'AUTOMOBILE, PLUS PROCHE DE VOUS.</h1>
+    <p data-t="intro">Trouvez les meilleurs services automobiles près de vous à Alger.</p>
+    <button class="primary danger" onclick="emergency()" data-t="emergency">🚨 Je suis en panne</button>
   </div>
 
-  <div class="card">
-    <h2 id="find">Trouver un professionnel</h2>
-    <p id="choice">Choisissez une catégorie pour commencer.</p>
-    <input id="wilaya" placeholder="Wilaya (ex : Alger)">
-    <button onclick="alert('Les professionnels seront bientôt disponibles !')">
-      Rechercher
-    </button>
+  <div class="stats">
+    <div class="stat"><b>6</b><small data-t="categories">Catégories</small></div>
+    <div class="stat"><b>3</b><small data-t="languages">Langues</small></div>
+    <div class="stat"><b>16+</b><small data-t="areas">Communes</small></div>
   </div>
+
+  <h2 data-t="searchTitle">Trouver un professionnel</h2>
+  <div class="searchbox">
+    <input id="search" data-t-placeholder="searchPlaceholder"
+      placeholder="Nom, service ou spécialité..." oninput="render()">
+    <select id="commune" onchange="render()">
+      <option value="" data-t="allCommunes">Toutes les communes</option>
+      <option>Alger Centre</option><option>Bab El Oued</option>
+      <option>Bab Ezzouar</option><option>Bir Mourad Raïs</option>
+      <option>Chéraga</option><option>Dar El Beïda</option>
+      <option>Draria</option><option>El Harrach</option>
+      <option>Hydra</option><option>Hussein Dey</option>
+      <option>Kouba</option><option>Oued Smar</option>
+      <option>Rouiba</option><option>Saoula</option>
+      <option>Staoueli</option>
+    </select>
+  </div>
+
+  <h2 data-t="categoriesTitle">Nos services</h2>
+  <div class="categories" id="categories">
+    <div class="category" onclick="filterCategory(this,'Mécanique')"><b>🔧</b><span data-t="mechanics">Mécanique</span></div>
+    <div class="category" onclick="filterCategory(this,'Électricité')"><b>⚡</b><span data-t="electricity">Électricité automobile</span></div>
+    <div class="category" onclick="filterCategory(this,'Pièces détachées')"><b>⚙️</b><span data-t="parts">Pièces détachées</span></div>
+    <div class="category" onclick="filterCategory(this,'Dépannage')"><b>🚗</b><span data-t="repair">Dépannage</span></div>
+    <div class="category" onclick="filterCategory(this,'Pneumatique')"><b>🛞</b><span data-t="tires">Pneumatique</span></div>
+    <div class="category" onclick="filterCategory(this,'Carrosserie')"><b>🚘</b><span data-t="bodywork">Carrosserie & Tôlerie</span></div>
+  </div>
+
+  <div class="section-head">
+    <h2 data-t="professionals">Professionnels</h2>
+    <button class="primary" style="padding:9px 12px" onclick="resetFilters()" data-t="reset">Réinitialiser</button>
+  </div>
+  <div id="list"></div>
+
+  <div class="notice" data-t="demoNotice">
+    Démonstration : les fiches et avis saisis sont enregistrés sur cet appareil uniquement. Ils ne sont pas encore publiés ni vérifiés.
+  </div>
+</section>
+
+<!-- AJOUTER UN PROFESSIONNEL -->
+<section id="add" class="page">
+  <h2 data-t="addTitle">Proposer un professionnel</h2>
+  <div class="panel">
+    <p data-t="addIntro">Aidez-nous à enrichir l'annuaire AutoPro DZ.</p>
+    <form id="proForm">
+      <input id="proName" required placeholder="Nom du garage ou magasin">
+      <select id="proCategory" required>
+        <option value="" data-t="chooseCategory">Choisir une catégorie</option>
+        <option>Mécanique</option><option>Électricité</option>
+        <option>Pièces détachées</option><option>Dépannage</option>
+        <option>Pneumatique</option><option>Carrosserie</option>
+      </select>
+      <input id="proPhone" required type="tel" placeholder="Téléphone">
+      <select id="proCommune" required>
+        <option value="" data-t="chooseCommune">Choisir une commune</option>
+        <option>Alger Centre</option><option>Bab El Oued</option>
+        <option>Bab Ezzouar</option><option>Bir Mourad Raïs</option>
+        <option>Chéraga</option><option>Dar El Beïda</option>
+        <option>Draria</option><option>El Harrach</option>
+        <option>Hydra</option><option>Hussein Dey</option>
+        <option>Kouba</option><option>Oued Smar</option>
+        <option>Rouiba</option><option>Saoula</option>
+      </select>
+      <input id="proAddress" placeholder="Adresse / repère">
+      <textarea id="proDetails" rows="3" placeholder="Spécialités et services proposés"></textarea>
+      <button class="primary full" type="submit" data-t="submitPro">Enregistrer la proposition</button>
+    </form>
+    <p class="muted" data-t="localOnly">La proposition est enregistrée uniquement sur cet appareil. Elle n'est pas envoyée à l'administrateur.</p>
+  </div>
+</section>
+
+<!-- FAVORIS -->
+<section id="favorites" class="page">
+  <h2 data-t="favoritesTitle">Mes favoris ❤️</h2>
+  <div id="favoriteList"></div>
+</section>
+
+<!-- INFOS -->
+<section id="info" class="page">
+  <h2 data-t="aboutTitle">À propos d'AutoPro DZ</h2>
+  <div class="panel">
+    <p data-t="aboutText">AutoPro DZ est un annuaire qui rapproche les automobilistes des professionnels de l'automobile en Algérie.</p>
+    <h3 class="orange" data-t="ourServices">Nos services</h3>
+    <p>Mécanique • Électricité • Pièces détachées • Dépannage • Pneumatique • Carrosserie</p>
+    <h3 class="orange" data-t="ourGoal">Notre objectif</h3>
+    <p data-t="goalText">Commencer à Alger et étendre progressivement le service à toutes les wilayas.</p>
+  </div>
+  <div class="notice" data-t="moderation">
+    Les professionnels et les avis devront être vérifiés et modérés avant une publication publique.
+  </div>
+</section>
 </main>
 
-<footer>© 2026 AutoPro DZ - Tous droits réservés</footer>
+<footer>© 2026 AutoPro DZ — Algérie</footer>
+
+<nav>
+  <button id="nav-home" class="active" onclick="page('home')">⌂ <span data-t="home">Accueil</span></button>
+  <button id="nav-add" onclick="page('add')">＋ <span data-t="add">Ajouter</span></button>
+  <button id="nav-favorites" onclick="page('favorites')">♥ <span data-t="favorites">Favoris</span></button>
+  <button id="nav-info" onclick="page('info')">ⓘ <span data-t="info">Infos</span></button>
+</nav>
 
 <script>
-function changeLang() {
-  let l = document.getElementById('lang').value;
-  let t = {
-    fr: [
-      'Bienvenue sur AutoPro DZ',
-      'Trouvez facilement les professionnels automobiles en Algérie.',
-      'Nos services',
-      'Trouver un professionnel'
-    ],
-    ar: [
-      'مرحبا بكم في AutoPro DZ',
-      'اعثر بسهولة على محترفي السيارات في الجزائر.',
-      'خدماتنا',
-      'ابحث عن محترف'
-    ],
-    en: [
-      'Welcome to AutoPro DZ',
-      'Find automotive professionals easily in Algeria.',
-      'Our services',
-      'Find a professional'
-    ]
-  };
-  document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
-  document.getElementById('welcome').textContent = t[l][0];
-  document.getElementById('description').textContent = t[l][1];
-  document.getElementById('services').textContent = t[l][2];
-  document.getElementById('find').textContent = t[l][3];
+const icons={
+"Mécanique":"🔧","Électricité":"⚡","Pièces détachées":"⚙️",
+"Dépannage":"🚗","Pneumatique":"🛞","Carrosserie":"🚘"
+};
+
+const sample=[
+{
+id:"demo1",name:"Garage de démonstration",
+category:"Mécanique",phone:"",commune:"Alger Centre",
+address:"",details:"Exemple de fiche : entretien et réparation automobile.",
+demo:true
 }
+];
+
+let professionals=[];
+let favorites=[];
+let reviews={};
+let openReview=null;
+let chosenStars=5;
+
+function readStore(key,fallback){
+try{
+const value=localStorage.getItem(key);
+return value?JSON.parse(value):fallback;
+}catch(e){return fallback;}
+}
+function saveStore(key,value){
+try{localStorage.setItem(key,JSON.stringify(value));}
+catch(e){alert("Impossible d'enregistrer les données sur cet appareil.");}
+}
+function init(){
+professionals=readStore("autopro_professionals",sample);
+favorites=readStore("autopro_favorites",[]);
+reviews=readStore("autopro_reviews",{});
+render();
+}
+function page(id){
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+document.getElementById("nav-"+id).classList.add("active");
+if(id==="favorites")renderFavorites();
+window.scrollTo(0,0);
+}
+function filterCategory(el,cat){
+document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
+el.classList.add("active");
+document.getElementById("search").value=cat;
+render();
+}
+function resetFilters(){
+document.getElementById("search").value="";
+document.getElementById("commune").value="";
+document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
+render();
+}
+function emergency(){
+document.getElementById("search").value="Dépannage";
+render();
+page("home");
+}
+function getReviews(id){return reviews[id]||[];}
+function average(id){
+const arr=getReviews(id);
+if(!arr.length)return null;
+return arr.reduce((sum,r)=>sum+Number(r.stars),0)/arr.length;
+}
+function stars(n){
+const full=Math.round(n||0);
+return "★".repeat(full)+"☆".repeat(5-full);
+}
+function addText(parent,tag,cls,content){
+const el=document.createElement(tag);
+if(cls)el.className=cls;
+el.textContent=content;
+parent.appendChild(el);
+return el;
+}
+function render(){
+const q=document.getElementById("search").value.toLowerCase().trim();
+const commune=document.getElementById("commune").value;
+const results=professionals.filter(p=>{
+const txt=(p.name+" "+p.category+" "+(p.details||"")+" "+(p.address||"")).toLowerCase();
+return(!q||txt.includes(q))&&(!commune||p.commune===commune);
+});
+displayCards(results,"list");
+}
+function displayCards(items,target){
+const box=document.getElementById(target);
+box.innerHTML="";
+if(!items.length){
+addText(box,"div","empty",target==="favoriteList"?
+"Aucun favori pour le moment.":"Aucun professionnel trouvé.");
+return;
+}
+items.forEach(p=>{
+const card=document.createElement("article");
+card.className="pro-card";
+
+const top=document.createElement("div");
+top.className="pro-top";
+const ico=document.createElement("div");
+ico.className="pro-icon";
+ico.textContent=icons[p.category]||"🚘";
+const info=document.createElement("div");
+info.className="pro-info";
+addText(info,"h3","",p.name);
+addText(info,"span","tag",p.category);
+const fav=document.createElement("button");
+fav.className="favorite";
+fav.textContent=favorites.includes(p.id)?"♥":"♡";
+fav.setAttribute("aria-label","Ajouter aux favoris");
+fav.onclick=()=>toggleFavorite(p.id);
+top.append(ico,info,fav);
+card.appendChild(top);
+
+addText(card,"p","", "📍 "+p.commune+(p.address?" • "+p.address:""));
+if(p.details)addText(card,"p","",p.details);
+
+const avg=average(p.id);
+const ratingLine=document.createElement("div");
+ratingLine.className="rating-line";
+if(avg!==null){
+addText(ratingLine,"strong","",avg.toFixed(1)+"/5");
+addText(ratingLine,"span","rating",stars(avg));
+addText(ratingLine,"small","",getReviews(p.id).length+" avis");
+}else{
+addText(ratingLine,"span","muted","Pas encore d'avis");
+}
+card.appendChild(ratingLine);
+
+if(p.demo||p.local){
+addText(card,"div","muted",p.demo?
+"Fiche de démonstration — non vérifiée":
+"Proposition locale — non vérifiée");
+}
+
+if(p.phone){
+const actions=document.createElement("div");
+actions.className="actions";
+const call=document.createElement("a");
+call.href="tel:"+p.phone.replace(/[^0-9+]/g,"");
+call.textContent="📞 Appeler";
+actions.appendChild(call);
+const map=document.createElement("a");
+map.className="secondary";
+map.href="https://www.google.com/maps/search/?api=1&query="+
+encodeURIComponent((p.address?p.address+", ":"")+p.commune+", Alger, Algérie");
+map.target="_blank";map.rel="noopener";
+map.textContent="📍 Itinéraire";
+actions.appendChild(map);
+card.appendChild(actions);
+}
+
+const reviewBtn=document.createElement("button");
+reviewBtn.className="primary full";
+reviewBtn.style.marginTop="12px";
+reviewBtn.textContent=openReview===p.id?"Fermer les avis":"⭐ Lire / écrire un avis";
+reviewBtn.onclick=()=>{
+openReview=openReview===p.id?null:p.id;
+chosenStars=5;
+render();
+};
+card.appendChild(reviewBtn);
+
+if(openReview===p.id)buildReviewPanel(card,p);
+box.appendChild(card);
+});
+}
+function buildReviewPanel(card,p){
+const panel=document.createElement("div");
+panel.className="review-panel";
+addText(panel,"h4","","Donner votre avis");
+const name=document.createElement("input");
+name.placeholder="Votre prénom";
+name.maxLength=40;
+name.id="reviewName";
+panel.appendChild(name);
+
+const picker=document.createElement("div");
+picker.className="star-picker";
+for(let i=1;i<=5;i++){
+const b=document.createElement("button");
+b.type="button";b.textContent="★";
+b.className=i<=chosenStars?"selected":"";
+b.onclick=()=>{
+chosenStars=i;
+picker.querySelectorAll("button").forEach((x,index)=>{
+x.classList.toggle("selected",index<chosenStars);
+});
+};
+picker.appendChild(b);
+}
+panel.appendChild(picker);
+
+const comment=document.createElement("textarea");
+comment.id="reviewComment";
+comment.rows=3;
+comment.maxLength=500;
+comment.placeholder="Décrivez votre expérience...";
+panel.appendChild(comment);
+
+const submit=document.createElement("button");
+submit.className="primary full";
+submit.textContent="Publier mon avis";
+submit.onclick=()=>submitReview(p.id);
+panel.appendChild(submit);
+
+addText(panel,"p","muted","Mode démonstration : votre avis sera enregistré sur cet appareil seulement.");
+
+const list=getReviews(p.id);
+if(list.length){
+addText(panel,"h4","","Avis des utilisateurs");
+list.slice().reverse().forEach(r=>{
+const item=document.createElement("div");
+item.className="review-item";
+const row=document.createElement("div");
+row.style.display="flex";
+row.style.justifyContent="space-between";
+addText(row,"strong","",r.name);
+addText(row,"span","rating",stars(r.stars));
+item.appendChild(row);
+addText(item,"p","",r.comment);
+addText(item,"small","",r.date||"");
+panel.appendChild(item);
+});
+}
+card.appendChild(panel);
+}
+function submitReview(id){
+const name=document.getElementById("reviewName").value.trim();
+const comment=document.getElementById("reviewComment").value.trim();
+if(!name||!comment){
+alert("Veuillez remplir votre prénom et votre commentaire.");
+return;
+}
+if(!reviews[id])reviews[id]=[];
+reviews[id].push({
+name:name,comment:comment,stars:chosenStars,
+date:new Date().toLocaleDateString("fr-FR")
+});
+saveStore("autopro_reviews",reviews);
+openReview=null;
+render();
+}
+function toggleFavorite(id){
+favorites=favorites.includes(id)?
+favorites.filter(x=>x!==id):[...favorites,id];
+saveStore("autopro_favorites",favorites);
+render();
+renderFavorites();
+}
+function renderFavorites(){
+displayCards(professionals.filter(p=>favorites.includes(p.id)),"favoriteList");
+}
+
+document.getElementById("proForm").addEventListener("submit",function(e){
+e.preventDefault();
+const p={
+id:"pro_"+Date.now(),
+name:document.getElementById("proName").value.trim(),
+category:document.getElementById("proCategory").value,
+phone:document.getElementById("proPhone").value.trim(),
+commune:document.getElementById("proCommune").value,
+address:document.getElementById("proAddress").value.trim(),
+details:document.getElementById("proDetails").value.trim(),
+local:true
+};
+professionals.push(p);
+saveStore("autopro_professionals",professionals);
+this.reset();
+alert("Proposition enregistrée sur cet appareil. Elle n'est pas encore publiée publiquement.");
+page("home");
+render();
+});
+
+const translations={
+fr:{
+headline:"L'AUTOMOBILE, PLUS PROCHE DE VOUS.",
+intro:"Trouvez les meilleurs services automobiles près de vous à Alger.",
+emergency:"🚨 Je suis en panne",categories:"Catégories",languages:"Langues",areas:"Communes",
+searchTitle:"Trouver un professionnel",searchPlaceholder:"Nom, service ou spécialité...",
+allCommunes:"Toutes les communes",categoriesTitle:"Nos services",
+mechanics:"Mécanique",electricity:"Électricité automobile",parts:"Pièces détachées",
+repair:"Dépannage",tires:"Pneumatique",bodywork:"Carrosserie & Tôlerie",
+professionals:"Professionnels",reset:"Réinitialiser",
+demoNotice:"Démonstration : les fiches et avis saisis sont enregistrés sur cet appareil uniquement. Ils ne sont pas encore publiés ni vérifiés.",
+addTitle:"Proposer un professionnel",addIntro:"Aidez-nous à enrichir l'annuaire AutoPro DZ.",
+chooseCategory:"Choisir une catégorie",chooseCommune:"Choisir une commune",
+submitPro:"Enregistrer la proposition",localOnly:"La proposition est enregistrée uniquement sur cet appareil. Elle n'est pas envoyée à l'administrateur.",
+favoritesTitle:"Mes favoris ❤️",aboutTitle:"À propos d'AutoPro DZ",
+aboutText:"AutoPro DZ est un annuaire qui rapproche les automobilistes des professionnels de l'automobile en Algérie.",
+ourServices:"Nos services",ourGoal:"Notre objectif",
+goalText:"Commencer à Alger et étendre progressivement le service à toutes les wilayas.",
+moderation:"Les professionnels et les avis devront être vérifiés et modérés avant une publication publique.",
+home:"Accueil",add:"Ajouter",favorites:"Favoris",info:"Infos"
+},
+en:{
+headline:"AUTOMOTIVE SERVICES, CLOSER TO YOU.",
+intro:"Find automotive services near you in Algiers.",
+emergency:"🚨 I'm stranded",categories:"Categories",languages:"Languages",areas:"Communes",
+searchTitle:"Find a professional",searchPlaceholder:"Name, service or specialty...",
+allCommunes:"All communes",categoriesTitle:"Our services",
+mechanics:"Mechanics",electricity:"Auto electrical",parts:"Spare parts",
+repair:"Roadside assistance",tires:"Tire services",bodywork:"Bodywork & panel beating",
+professionals:"Professionals",reset:"Reset",
+demoNotice:"Demo: listings and reviews are saved only on this device. They are not yet published or verified.",
+addTitle:"Suggest a professional",addIntro:"Help us improve the AutoPro DZ directory.",
+chooseCategory:"Choose a category",chooseCommune:"Choose a commune",
+submitPro:"Save proposal",localOnly:"The proposal is saved only on this device. It is not sent to an administrator.",
+favoritesTitle:"My favorites ❤️",aboutTitle:"About AutoPro DZ",
+aboutText:"AutoPro DZ connects motorists with automotive professionals in Algeria.",
+ourServices:"Our services",ourGoal:"Our goal",
+goalText:"Start in Algiers and gradually expand to all wilayas.",
+moderation:"Professionals and reviews must be checked before public publication.",
+home:"Home",add:"Add",favorites:"Favorites",info:"Info"
+},
+ar:{
+headline:"خدمات السيارات، أقرب إليك.",
+intro:"اعثر على خدمات السيارات بالقرب منك في الجزائر.",
+emergency:"🚨 أنا عالق",categories:"الفئات",languages:"اللغات",areas:"البلديات",
+searchTitle:"ابحث عن محترف",searchPlaceholder:"الاسم أو الخدمة أو التخصص...",
+allCommunes:"كل البلديات",categoriesTitle:"خدماتنا",
+mechanics:"الميكانيك",electricity:"كهرباء السيارات",parts:"قطع الغيار",
+repair:"المساعدة على الطريق",tires:"خدمات الإطارات",bodywork:"سمكرة وهياكل السيارات",
+professionals:"المحترفون",reset:"إعادة ضبط",
+demoNotice:"نسخة تجريبية: يتم حفظ البيانات والتقييمات على هذا الجهاز فقط. لم يتم نشرها أو التحقق منها بعد.",
+addTitle:"اقتراح محترف",addIntro:"ساعدنا على تطوير دليل AutoPro DZ.",
+chooseCategory:"اختر فئة",chooseCommune:"اختر بلدية",
+submitPro:"حفظ الاقتراح",localOnly:"يتم حفظ الاقتراح على هذا الجهاز فقط ولا يتم إرساله إلى المسؤول.",
+favoritesTitle:"المفضلة ❤️",aboutTitle:"حول AutoPro DZ",
+aboutText:"يربط AutoPro DZ سائقي السيارات بمحترفي خدمات السيارات في الجزائر.",
+ourServices:"خدماتنا",ourGoal:"هدفنا",
+goalText:"الانطلاق في الجزائر العاصمة ثم التوسع تدريجياً إلى جميع الولايات.",
+moderation:"يجب التحقق من المحترفين والتقييمات قبل نشرها للعامة.",
+home:"الرئيسية",add:"إضافة",favorites:"المفضلة",info:"معلومات"
+}
+};
+
+function changeLanguage(){
+const lang=document.getElementById("language").value;
+const t=translations[lang];
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-t]").forEach(el=>{
+const key=el.getAttribute("data-t");
+if(t[key])el.textContent=t[key];
+});
+document.querySelectorAll("[data-t-placeholder]").forEach(el=>{
+const key=el.getAttribute("data-t-placeholder");
+if(t[key])el.placeholder=t[key];
+});
+}
+init();
 </script>
 </body>
 </html>
+
